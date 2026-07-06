@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Management System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+                </svg>
+                <h2>LibSys</h2>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#" class="active" data-target="dashboard">Dashboard</a></li>
+                <li><a href="#" data-target="books">Books</a></li>
+                <li><a href="#" data-target="members">Members</a></li>
+                <li><a href="#" data-target="borrow">Borrow & Return</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Topbar with Theme Toggle -->
+            <header class="topbar">
+                <h1 id="page-title">Dashboard</h1>
+                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle Dark Mode">
+                    <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                    </svg>
+                    <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5" />
+                        <path
+                            d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+                    </svg>
+                </button>
+            </header>
+
+            <div class="content-wrapper">
+
+                <!-- Dashboard Section -->
+                <section id="dashboard" class="page-section active">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h3>Total Books</h3>
+                            <p id="stat-total-books">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Total Members</h3>
+                            <p id="stat-total-members">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Active Borrows</h3>
+                            <p id="stat-active-borrows">0</p>
+                        </div>
+                        <div class="stat-card" style="border-left-color: var(--danger-color);">
+                            <h3>Total Fees Collected/Pending</h3>
+                            <p id="stat-total-fees">Rs. 0</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Books Section -->
+                <section id="books" class="page-section">
+                    <div class="section-header">
+                        <h2>Manage Books</h2>
+                        <button class="btn btn-primary" onclick="openModal('addBookModal')">+ Add Book</button>
+                    </div>
+                    <div class="table-container">
+                        <table id="booksTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Title</th>
+                                    <th>Author</th>
+                                    <th>Category</th>
+                                    <th>Available</th>
+                                    <th>Total</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Members Section -->
+                <section id="members" class="page-section">
+                    <div class="section-header">
+                        <h2>Manage Members</h2>
+                        <button class="btn btn-primary" onclick="openModal('addMemberModal')">+ Add Member</button>
+                    </div>
+                    <div class="table-container">
+                        <table id="membersTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Join Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Borrow & Return Section -->
+                <section id="borrow" class="page-section">
+                    <div class="section-header">
+                        <h2>Issue & Return Records</h2>
+                        <button class="btn btn-primary" onclick="openModal('issueBookModal')">Issue Book</button>
+                    </div>
+                    <div class="table-container">
+                        <table id="borrowTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Book</th>
+                                    <th>Member</th>
+                                    <th>Borrow Date</th>
+                                    <th>Due Date</th>
+                                    <th>Return Date</th>
+                                    <th>Penalty</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <!-- Add Book Modal -->
+    <div id="addBookModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('addBookModal')">&times;</span>
+            <h2>Add New Book</h2>
+            <form id="addBookForm">
+                <div class="form-group">
+                    <label for="bookTitle">Title</label>
+                    <input type="text" id="bookTitle" required>
+                </div>
+                <div class="form-group">
+                    <label for="bookAuthor">Author</label>
+                    <input type="text" id="bookAuthor" required>
+                </div>
+                <div class="form-group">
+                    <label for="bookCategory">Category</label>
+                    <input type="text" id="bookCategory" required>
+                </div>
+                <div class="form-group">
+                    <label for="bookYear">Published Year</label>
+                    <input type="number" id="bookYear" required min="1000" max="2100">
+                </div>
+                <div class="form-group">
+                    <label for="bookCopies">Total Copies</label>
+                    <input type="number" id="bookCopies" required min="1">
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Save Book</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Member Modal -->
+    <div id="addMemberModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('addMemberModal')">&times;</span>
+            <h2>Add New Member</h2>
+            <form id="addMemberForm">
+                <div class="form-group">
+                    <label for="memberName">Name</label>
+                    <input type="text" id="memberName" required>
+                </div>
+                <div class="form-group">
+                    <label for="memberEmail">Email</label>
+                    <input type="email" id="memberEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="memberPhone">Phone</label>
+                    <input type="text" id="memberPhone" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Save Member</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Book Modal -->
+    <div id="editBookModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('editBookModal')">&times;</span>
+            <h2>Edit Book</h2>
+            <form id="editBookForm">
+                <input type="hidden" id="editBookId">
+                <div class="form-group">
+                    <label for="editBookTitle">Title</label>
+                    <input type="text" id="editBookTitle" required>
+                </div>
+                <div class="form-group">
+                    <label for="editBookAuthor">Author</label>
+                    <input type="text" id="editBookAuthor" required>
+                </div>
+                <div class="form-group">
+                    <label for="editBookCategory">Category</label>
+                    <input type="text" id="editBookCategory" required>
+                </div>
+                <div class="form-group">
+                    <label for="editBookYear">Published Year</label>
+                    <input type="number" id="editBookYear" required min="1000" max="2100">
+                </div>
+                <div class="form-group">
+                    <label for="editBookCopies">Total Copies</label>
+                    <input type="number" id="editBookCopies" required min="1">
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Update Book</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Member Modal -->
+    <div id="editMemberModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('editMemberModal')">&times;</span>
+            <h2>Edit Member</h2>
+            <form id="editMemberForm">
+                <input type="hidden" id="editMemberId">
+                <div class="form-group">
+                    <label for="editMemberName">Name</label>
+                    <input type="text" id="editMemberName" required>
+                </div>
+                <div class="form-group">
+                    <label for="editMemberEmail">Email</label>
+                    <input type="email" id="editMemberEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="editMemberPhone">Phone</label>
+                    <input type="text" id="editMemberPhone" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Update Member</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Issue Book Modal -->
+    <div id="issueBookModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('issueBookModal')">&times;</span>
+            <h2>Issue Book</h2>
+            <form id="issueBookForm">
+                <div class="form-group">
+                    <label for="issueBookId">Book Name or ID</label>
+                    <input type="text" id="issueBookId" list="bookSuggestions" placeholder="Enter Book Name or ID"
+                        autocomplete="off" required>
+                    <datalist id="bookSuggestions">
+                        <!-- Populated by JS -->
+                    </datalist>
+                </div>
+                <div class="form-group">
+                    <label for="issueMemberId">Member ID</label>
+                    <input type="number" id="issueMemberId" required>
+                </div>
+                <div class="form-group">
+                    <label for="borrowDate">Borrow Date</label>
+                    <input type="date" id="borrowDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="dueDate">Due Date</label>
+                    <input type="date" id="dueDate" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Issue</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js?v=6"></script>
+</body>
+
+</html>
